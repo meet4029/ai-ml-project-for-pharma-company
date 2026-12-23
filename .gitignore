@@ -21,3 +21,4 @@ data/raw/partd_geo/*
 
 # generated intermediate for the PDF
 reports/conclusions.html
+reports/project_report.html

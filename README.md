@@ -11,6 +11,7 @@ All data is public: FDA Drugs@FDA and NDC directory, CMS Medicare Part D
 **Deliverables**
 - `notebooks/generic_launch_opportunity.ipynb` - the full analysis, with outputs
 - `reports/conclusions.pdf` - 6-page summary of findings
+- `reports/project_report.pdf` - 9-page full project report (overview, results, code and deployment)
 
 ## Key results
 

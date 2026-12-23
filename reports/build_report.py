@@ -59,7 +59,7 @@ pipe_rows = "".join(
     f"<td class=n>{r['pred_competitors']:.1f}</td><td class=n>{r['pred_price_ratio']:.0%}</td><td class=n>${r['pred_rev_m']:,.0f}M</td></tr>"
     for _, r in pipe.head(10).iterrows())
 
-html = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+HEAD = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
 @page {{ size: A4; margin: 16mm 15mm 16mm 15mm; }}
 body {{ font-family: "Inter", "Helvetica Neue", Arial, sans-serif; color:#191919; font-size:10pt; line-height:1.45; }}
 h1 {{ font-size:20pt; margin:0 0 4pt; }} h2 {{ font-size:13pt; margin:16pt 0 6pt; border-bottom:1px solid #ddd; padding-bottom:3pt; }}
@@ -80,11 +80,13 @@ img {{ display:block; margin:4pt auto; }}
 .keep, .two, table, .box, .warn, .kpis, img {{ break-inside: avoid; }}
 h2, h3 {{ break-after: avoid; }}
 td {{ white-space: nowrap; }} td.wrap {{ white-space: normal; }}
-</style></head><body>
+</style></head><body>"""
 
-<h1>Generic Launch Opportunity Scoring &amp; Price Erosion Forecasting</h1>
+TITLE = f"""<h1>Generic Launch Opportunity Scoring &amp; Price Erosion Forecasting</h1>
 <div class="sub">Conclusions report · public FDA, CMS Medicare Part D and Medicaid NADAC data (2013–2026) ·
-backtested on {s['backtest_candidates']} generic launches, 2018–2025</div>
+backtested on {s['backtest_candidates']} generic launches, 2018–2025</div>"""
+
+BODY = f"""
 
 <h2>Executive summary</h2>
 <p>A mid-size generic manufacturer can only launch a handful of products a year. This project asks whether a
@@ -194,15 +196,23 @@ years so price-erosion differences count for more.</li>
 <li>Backtest candidates are launches that did happen; real teams also face timing uncertainty.</li>
 <li>~180 usable launches since 2014 limits model complexity; 2014–15 launches use 2013 Part D data.</li>
 <li>About 3% of NADAC price records could not be linked to an FDA market.</li>
-</ul></div>
-</body></html>"""
+</ul></div>"""
 
+html = HEAD + TITLE + BODY + "</body></html>"
 (R / "conclusions.html").write_text(html)
 
-# render with Chromium via Playwright (Node) - html_to_pdf.js sits next to this file
+# the longer project report (cover, overview, results, appendix) is built by build_project_report.py,
+# which imports HEAD and BODY from here
 import os
 import subprocess
 
-env = dict(os.environ, NODE_PATH=subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip())
-subprocess.run(["node", str(R / "html_to_pdf.js"), str(R / "conclusions.html"), str(R / "conclusions.pdf")], check=True, env=env)
-print("wrote", R / "conclusions.pdf")
+
+def render(html_path, pdf_path):
+    """render with Chromium via Playwright (Node) - html_to_pdf.js sits next to this file"""
+    env = dict(os.environ, NODE_PATH=subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip())
+    subprocess.run(["node", str(R / "html_to_pdf.js"), str(html_path), str(pdf_path)], check=True, env=env)
+    print("wrote", pdf_path)
+
+
+if __name__ == "__main__":
+    render(R / "conclusions.html", R / "conclusions.pdf")
