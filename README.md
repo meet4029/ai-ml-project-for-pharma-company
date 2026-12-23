@@ -63,3 +63,23 @@ notebook runs as-is without downloading anything (`RUN_PIPELINE = False`).
 To rebuild from scratch, run the four pipeline commands above first.
 
 AWS: see `infra/aws.md`.
+
+## How this project was built
+
+This project was built with AI assistance. The data pipeline, models,
+backtest, analysis notebook, figures and conclusions report were written by
+Claude (Anthropic's AI assistant) in a guided session in December 2026, from a
+project brief and decisions by the repository owner (topic choice, scope,
+12-week budget, AWS as the target platform). The commit history shows this.
+
+All data is public US government data, and every number in the notebook and
+report is computed from it; nothing is tied to a real company.
+
+Changes made by hand after the initial version:
+
+- _(none yet)_
+
+## Licence
+
+MIT - see `LICENSE`. The underlying FDA, CMS and Medicaid data are US
+government works in the public domain.
