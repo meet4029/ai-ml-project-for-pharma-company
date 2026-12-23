@@ -1,0 +1,45 @@
+# Public data sources. All free, no login needed.
+# Links checked Dec 2026. CMS and Medicaid change file URLs when they
+# republish, so if a download 404s, look the dataset up again on the portal.
+
+fda:
+  orange_book: https://www.fda.gov/media/76860/download      # products, patents, exclusivity (current snapshot)
+  drugs_at_fda: https://www.fda.gov/media/89850/download     # every NDA/ANDA approval with dates
+
+cms:
+  # Part D Prescribers - by Geography and Drug. We only keep the National rows.
+  # One file per year, gives total Medicare drug cost per brand/generic name.
+  partd_geo:
+    2013: https://data.cms.gov/sites/default/files/2021-08/MUP_DPR_RY21_P04_V10_DY13_Geo_0.csv
+    2014: https://data.cms.gov/sites/default/files/2021-08/MUP_DPR_RY21_P04_V10_DY14_Geo_0.csv
+    2015: https://data.cms.gov/sites/default/files/2021-08/MUP_DPR_RY21_P04_V10_DY15_Geo_0.csv
+    2016: https://data.cms.gov/sites/default/files/2021-08/MUP_DPR_RY21_P04_V10_DY16_Geo_0.csv
+    2017: https://data.cms.gov/sites/default/files/2024-02/efe83dea-bdce-457f-b8b3-fe3b8e9e0c33/MUP_DPR_RY21_P04_V10_DY17_Geo.csv
+    2018: https://data.cms.gov/sites/default/files/2021-08/MUP_DPR_RY21_P04_V10_DY18_Geo.csv
+    2019: https://data.cms.gov/sites/default/files/2021-08/MUP_DPR_RY21_P04_V10_DY19_Geo.csv
+    2020: https://data.cms.gov/sites/default/files/2022-07/ca71b7df-4d48-4c2d-aded-2ca22285739c/MUP_DPR_RY22_P04_V10_DY20_Geo.csv
+    2021: https://data.cms.gov/sites/default/files/2023-04/3d3ebd5b-b4bf-45b4-876d-afa7916d1b72/MUP_DPR_RY23_P04_V10_DY21_Geo.csv
+    2022: https://data.cms.gov/sites/default/files/2024-05/410ed206-d782-4dba-b442-6bcd45ae2016/MUP_DPR_RY24_P04_V10_DY22_Geo.csv
+    2023: https://data.cms.gov/sites/default/files/2025-04/9fe6b8a6-0cb9-4b7c-9760-87800da010a8/MUP_DPR_RY25_P04_V10_DY23_Geo.csv
+    2024: https://data.cms.gov/sites/default/files/2026-05/3e80b44e-5a87-4414-959a-b6a7c8c18720/MUP_DPR_RY26_P04_V10_DY24_Geo.csv
+  # Spending by Drug, 2020-2024 in one wide file (has manufacturer count + unit price)
+  partd_spending: https://data.cms.gov/sites/default/files/2026-06/98218f98-166c-4723-8438-c344a4ef96a6/DSD_PTD_RY26_P04_V10_DY24_BGM.csv
+
+medicaid:
+  # NADAC weekly pharmacy acquisition cost per NDC. One dataset per year.
+  nadac_download: https://data.medicaid.gov/api/1/datastore/query/{dataset_id}/0/download?format=csv
+  nadac_ids:
+    2013: 1fe73992-cbfd-5109-97bc-dee8b33fdcff
+    2014: ba0c3734-8012-549a-8f50-2ff389d0e0ef
+    2015: 4d7af295-2132-55a8-b40c-d6630061f3e8
+    2016: 7656fc17-f1b4-566b-9a2d-c4a4f2ac7ae1
+    2017: 1c5d0fc9-693a-534a-8240-4627d9362b0d
+    2018: 8de1b213-73c5-552b-b84e-ac795f34d056
+    2019: 76a1984a-6d69-5e4d-86c8-65eb31f0506d
+    2020: c933dc16-7de9-52b6-8971-4b75992673e0
+    2021: d5eaf378-dcef-5779-83de-acdd8347d68e
+    2022: dfa2ab14-06c2-457a-9e36-5cb6d80f8d93
+    2023: 4a00010a-132b-4e4d-a611-543c9521280f
+    2024: 99315a95-37ac-4eee-946a-3c523b4c481e
+    2025: f38d0706-1239-442c-a3cc-40ef1b686ac0
+    2026: fbb83258-11c7-47f5-8b18-5f8e79f7e704

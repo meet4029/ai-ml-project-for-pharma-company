@@ -1,0 +1,26 @@
+,competitors (log-rate),price ratio (log)
+log_spend,0.181,-0.099
+log_claims,0.151,-0.066
+log_benes,0.126,-0.032
+spend_growth,-0.042,0.001
+log_cost_per_claim,0.064,-0.077
+log_brand_unit_price,0.099,-0.008
+n_brand_ndc,0.035,-0.033
+n_anda_approved,0.115,-0.205
+n_anda_tentative,0.014,-0.052
+yrs_since_first_anda,-0.054,-0.013
+brand_age_yrs,-0.013,0.047
+generic_priced_before,0.0,0.0
+is_combo,-0.01,0.01
+n_nda_holders,0.017,0.034
+n_strengths,0.076,-0.037
+Opioid_Drug_Flag,-0.07,0.085
+Antpsyct_Drug_Flag,-0.054,0.001
+Antbtc_Drug_Flag,0.05,0.001
+form_oral_solid,0.107,-0.02
+form_oral_liquid,-0.075,0.031
+form_injectable,-0.119,0.057
+form_topical,0.028,-0.031
+form_ophthalmic,-0.068,0.026
+form_nasal_inhaled,0.002,0.007
+form_transdermal,-0.109,0.013

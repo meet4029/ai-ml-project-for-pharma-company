@@ -1,0 +1,23 @@
+# environments / caches
+.venv/
+__pycache__/
+.pytest_cache/
+*.ipynb_checkpoints
+mlruns/
+.env
+.env.*
+
+# raw downloads are large and re-downloadable (see README) ...
+data/raw/*
+# ... except the small subset the notebook reads directly
+!data/raw/drugs_at_fda/
+data/raw/drugs_at_fda/*
+!data/raw/drugs_at_fda/Applications.txt
+!data/raw/drugs_at_fda/Products.txt
+!data/raw/drugs_at_fda/Submissions.txt
+!data/raw/partd_geo/
+data/raw/partd_geo/*
+!data/raw/partd_geo/partd_national_*.parquet
+
+# generated intermediate for the PDF
+reports/conclusions.html

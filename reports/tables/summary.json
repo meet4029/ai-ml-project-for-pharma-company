@@ -1,0 +1,49 @@
+{
+  "launches_detected": 322,
+  "launches_modelled": 177,
+  "backtest_candidates": 104,
+  "competitor_mae_naive": 2.7403846153846154,
+  "competitor_mae_glm": 2.2545753502110824,
+  "competitor_rho_glm": 0.5569002295123093,
+  "price_mae_naive": 0.23211202897168137,
+  "price_mae_glm": 0.22651918211892927,
+  "price_rho_glm": 0.4302971691638527,
+  "rev_err_naive": 0.8252299207261827,
+  "rev_err_glm": 0.6055998499879602,
+  "share_of_ceiling": {
+    "GLM model": 0.903,
+    "LightGBM model": 0.945,
+    "Biggest market": 0.938,
+    "Spend \u00f7 queue rule": 0.931,
+    "Perfect foresight": 1.0,
+    "Random picks (avg)": 0.355
+  },
+  "uplift_vs_biggest_top33": {
+    "GLM model": -0.037,
+    "LightGBM model": 0.007,
+    "Biggest market": 0.0,
+    "Spend \u00f7 queue rule": -0.008,
+    "Perfect foresight": 0.066,
+    "Random picks (avg)": -0.622
+  },
+  "bootstrap": {
+    "GLM model": {
+      "median": -0.031,
+      "2.5%": -0.276,
+      "97.5%": 0.094,
+      "P(beats biggest)": 0.278
+    },
+    "Spend \u00f7 queue rule": {
+      "median": 0.013,
+      "2.5%": -0.068,
+      "97.5%": 0.157,
+      "P(beats biggest)": 0.681
+    },
+    "Perfect foresight": {
+      "median": 0.084,
+      "2.5%": 0.018,
+      "97.5%": 0.368,
+      "P(beats biggest)": 1.0
+    }
+  }
+}

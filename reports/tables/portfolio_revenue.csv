@@ -1,0 +1,7 @@
+,top 25%,top 33%,top 50%
+GLM model,4450.0,5064.0,5611.3
+LightGBM model,4805.3,5297.7,5671.1
+Biggest market,4632.6,5258.8,5704.6
+Spend ÷ queue rule,4782.8,5218.8,5768.5
+Perfect foresight,5359.8,5606.7,5886.1
+Random picks (avg),1512.5,1989.6,2973.5
